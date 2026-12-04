@@ -91,9 +91,9 @@ local function write_node(output,node,name_prefix)
       s = s:gsub(">", "&gt;")
       output:start_group("<LongDescription>")
       for l in string.gmatch(s, "(.-)\n") do
-        l = l:gsub("^%s*","")
-        if (#l > 0) then
-          output:write(l)
+        local ls = l:gsub("^%s*","")
+        if (#ls > 0) then
+          output:write(ls)
         else
           output:add_whitespace(1)
         end
