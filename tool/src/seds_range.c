@@ -1337,26 +1337,29 @@ static bool seds_range_is_normal(lua_State *lua, int range_idx)
 
 static void seds_range_set_normal(lua_State *lua, int range_idx, int content_idx)
 {
-    seds_range_ud_t *prange = luaL_checkudata(lua, range_idx, "seds_range");
-    prange->content         = SEDS_RANGECONTENT_NORMAL;
+    int              range_idx_abs = lua_absindex(lua, range_idx);
+    seds_range_ud_t *prange        = luaL_checkudata(lua, range_idx_abs, "seds_range");
+    prange->content                = SEDS_RANGECONTENT_NORMAL;
     lua_pushvalue(lua, content_idx);
-    lua_setuservalue(lua, range_idx);
+    lua_setuservalue(lua, range_idx_abs);
 }
 
 static void seds_range_set_infinite(lua_State *lua, int range_idx)
 {
-    seds_range_ud_t *prange = luaL_checkudata(lua, range_idx, "seds_range");
-    prange->content         = SEDS_RANGECONTENT_INFINITE;
+    int              range_idx_abs = lua_absindex(lua, range_idx);
+    seds_range_ud_t *prange        = luaL_checkudata(lua, range_idx_abs, "seds_range");
+    prange->content                = SEDS_RANGECONTENT_INFINITE;
     lua_pushnil(lua);
-    lua_setuservalue(lua, range_idx);
+    lua_setuservalue(lua, range_idx_abs);
 }
 
 static void seds_range_set_empty(lua_State *lua, int range_idx)
 {
-    seds_range_ud_t *prange = luaL_checkudata(lua, range_idx, "seds_range");
-    prange->content         = SEDS_RANGECONTENT_EMPTY;
+    int              range_idx_abs = lua_absindex(lua, range_idx);
+    seds_range_ud_t *prange        = luaL_checkudata(lua, range_idx_abs, "seds_range");
+    prange->content                = SEDS_RANGECONTENT_EMPTY;
     lua_pushnil(lua);
-    lua_setuservalue(lua, range_idx);
+    lua_setuservalue(lua, range_idx_abs);
 }
 
 /**
